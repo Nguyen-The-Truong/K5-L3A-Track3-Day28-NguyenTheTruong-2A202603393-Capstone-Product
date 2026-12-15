@@ -2,24 +2,32 @@
   "same_manifest": true,
   "paired": {
     "both_pass": 23,
-    "both_fail": 10,
-    "fixed": 7,
+    "both_fail": 2,
+    "fixed": 15,
     "broken": 0
   },
-  "mcnemar_p": 0.015625,
+  "mcnemar_p": 6.103515625e-05,
   "pass_hat_k_before": 0.575,
-  "pass_hat_k_after": 0.75,
-  "delta_pass_hat_k": 0.175,
-  "delta_pass_at_1": 0.1917,
-  "delta_cost_per_solved_vnd": -1.9266,
+  "pass_hat_k_after": 0.95,
+  "delta_pass_hat_k": 0.375,
+  "delta_pass_at_1": 0.4083,
+  "delta_cost_per_solved_vnd": -4.0281,
   "fixed_cases": [
+    "C-003",
+    "C-004",
     "C-012",
+    "C-014",
     "C-015",
     "C-017",
+    "C-019",
     "C-020",
     "C-023",
+    "C-025",
     "C-032",
-    "C-039"
+    "C-037",
+    "C-038",
+    "C-039",
+    "C-040"
   ],
   "regressed_cases": []
 }
