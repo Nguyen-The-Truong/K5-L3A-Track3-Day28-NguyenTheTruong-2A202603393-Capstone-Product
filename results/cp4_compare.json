@@ -2,22 +2,23 @@
   "same_manifest": true,
   "paired": {
     "both_pass": 23,
-    "both_fail": 11,
-    "fixed": 6,
+    "both_fail": 10,
+    "fixed": 7,
     "broken": 0
   },
-  "mcnemar_p": 0.03125,
+  "mcnemar_p": 0.015625,
   "pass_hat_k_before": 0.575,
-  "pass_hat_k_after": 0.725,
-  "delta_pass_hat_k": 0.15,
-  "delta_pass_at_1": 0.1667,
-  "delta_cost_per_solved_vnd": -1.8364,
+  "pass_hat_k_after": 0.75,
+  "delta_pass_hat_k": 0.175,
+  "delta_pass_at_1": 0.1917,
+  "delta_cost_per_solved_vnd": -1.9266,
   "fixed_cases": [
     "C-012",
     "C-015",
     "C-017",
     "C-020",
     "C-023",
+    "C-032",
     "C-039"
   ],
   "regressed_cases": []
