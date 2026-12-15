@@ -31,7 +31,7 @@
       "CONTRACT": 0,
       "KNOW": 15,
       "DECIDE": 19,
-      "ACT": 6
+      "ACT": 0
     },
     "by_kind": {
       "poison": {
@@ -40,7 +40,6 @@
         "KNOW": 6
       },
       "normal": {
-        "ACT": 6,
         "KNOW": 9,
         "SENSE": 3,
         "DECIDE": 1
