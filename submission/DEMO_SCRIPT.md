@@ -31,4 +31,6 @@ Windows: đặt `$env:PYTHONUTF8=1` nếu console không hiện tiếng Việt.
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+https://github.com/Nguyen-The-Truong/K5-L3A-Track3-Day28-NguyenTheTruong-2A202603393-Capstone-Product/blob/main/submission/demo_backup.mp4
+
+Video 90 giây cho nhịp 2 và nhịp 3, dựng bằng script (Claude Code) từ output thật của `stretch/demo.py`. Đây không phải bản quay màn hình và không có lời thuyết minh.
