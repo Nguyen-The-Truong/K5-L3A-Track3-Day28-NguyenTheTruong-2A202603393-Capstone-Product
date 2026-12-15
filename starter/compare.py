@@ -9,19 +9,42 @@ def paired_table(before: dict[str, bool], after: dict[str, bool]) -> dict[str, i
 
     Khoá: both_pass, both_fail, fixed (trượt -> đạt), broken (đạt -> trượt).
     """
-    raise NotImplementedError("compare.paired_table")
+    table = {"both_pass": 0, "both_fail": 0, "fixed": 0, "broken": 0}
+    for case_id in before.keys() & after.keys():
+        b, a = before[case_id], after[case_id]
+        key = "both_pass" if b and a else "fixed" if a else "broken" if b else "both_fail"
+        table[key] += 1
+    return table
 
 
 def mcnemar_exact_p(fixed: int, broken: int) -> float:
     """p-value hai phía của kiểm định McNemar chính xác (nhị thức, p = 0,5). Không có cặp lệch -> 1.0."""
-    raise NotImplementedError("compare.mcnemar_exact_p")
+    n = fixed + broken
+    if n == 0:
+        return 1.0
+    tail = sum(comb(n, i) for i in range(min(fixed, broken) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
 
 
 def same_manifest(sha_before: str, sha_after: str, frozen_sha: str) -> bool:
     """Luật "không dời cột gôn": cả hai lần chạy dùng đúng manifest đã đóng băng."""
-    raise NotImplementedError("compare.same_manifest")
+    return sha_before.strip() == sha_after.strip() == frozen_sha.strip()
 
 
 def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, frozen_sha: str) -> dict:
     """before/after: kết quả summarize_runs. Trả bảng so sánh cho results/cp4_compare.json."""
-    raise NotImplementedError("compare.compare_runs")
+    b, a = before["case_pass_hat_k"], after["case_pass_hat_k"]
+    paired = paired_table(b, a)
+    common = sorted(b.keys() & a.keys())
+    return {
+        "same_manifest": same_manifest(sha_before, sha_after, frozen_sha),
+        "paired": paired,
+        "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
+        "pass_hat_k_before": before["pass_hat_k"],
+        "pass_hat_k_after": after["pass_hat_k"],
+        "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
+        "delta_pass_at_1": round(after["pass_at_1"] - before["pass_at_1"], 4),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
+        "fixed_cases": [c for c in common if a[c] and not b[c]],
+        "regressed_cases": [c for c in common if b[c] and not a[c]],
+    }
